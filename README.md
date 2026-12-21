@@ -157,3 +157,9 @@ Det innebär att:
 - Ingen permanent lagring används.
 
 ## 10. AI-användning
+
+AI har använts som stöd under utvecklingen av projektet. Det har bland annat använts för att skapa och formatera projektdokumentationen i Markdown, så att den blir tydlig och lättläst.
+
+AI har även använts som hjälp vid felsökning under programmeringsarbetet, exempelvis för att identifiera fel, förstå felmeddelanden och hitta lösningar på problem som uppstod under utvecklingen.
+
+AI har fungerat som ett stöd i arbetet, medan kod och implementation har granskats och testats under projektets gång.
