@@ -134,11 +134,6 @@ API:et har testats manuellt med Postman. Totalt genomfördes fyra testfall.
 | 3 | Hämta senaste mätningen (GET) | 200 | 200 | Godkänd |
 | 4 | Hämta när ingen mätning finns (GET) | 404 | 404 | Godkänd |
 
-### Testgenomförande
-
-**POST:** En giltig mätning skickades in och därefter testades ett ogiltigt mätvärde på 150 %.
-
-**GET:** Den senaste sparade mätningen hämtades. Därefter startades API:et om utan att någon ny mätning skickades in för att kontrollera att 404 returnerades.
 
 ### Sammanfattning
 
