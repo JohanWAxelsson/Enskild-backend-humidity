@@ -60,23 +60,9 @@ Stäng av API:et med CTRL + C.
 
 4. Endpoints
 
-Metod
+POST /api/measurements/inside/humidity – Tar emot och sparar en ny luftfuktighetsmätning.
 
-Endpoint
-
-Beskrivning
-
-POST
-
-/api/measurements/inside/humidity
-
-Tar emot och sparar en ny luftfuktighetsmätning.
-
-GET
-
-/api/measurements/inside/humidity/latest
-
-Hämtar den senast sparade mätningen.
+GET /api/measurements/inside/humidity/latest – Hämtar den senast sparade mätningen.
 
 5. Projektets filer
 
@@ -106,101 +92,67 @@ README.md: Projektbeskrivning och instruktioner.
 
 För att en mätning ska kunna sparas måste följande krav uppfyllas:
 
-Fält
+deviceId: Får inte vara tomt eller enbart innehålla blanksteg.
 
-Krav
+type: Måste vara humidity.
 
-deviceId
+location: Måste vara inside.
 
-Får inte vara tomt eller enbart innehålla blanksteg.
+value: Måste vara ett numeriskt värde mellan 0 och 100.
 
-type
+unit: Måste vara %.
 
-Måste vara humidity.
-
-location
-
-Måste vara inside.
-
-value
-
-Måste vara ett numeriskt värde mellan 0 och 100.
-
-unit
-
-Måste vara %.
-
-timestamp
-
-Måste ha ett giltigt tidsformat och innehålla tidszon.
+timestamp: Måste ha ett giltigt tidsformat och innehålla tidszon.
 
 Om informationen inte uppfyller kraven avvisas mätningen.
 
 7. HTTP-statuskoder
 
-Statuskod
+200 OK: Mätningen har hämtats.
 
-Beskrivning
+201 Created: Mätningen har sparats.
 
-200 OK
+404 Not Found: Ingen mätning kunde hittas.
 
-Mätningen har hämtats.
-
-201 Created
-
-Mätningen har sparats.
-
-404 Not Found
-
-Ingen mätning kunde hittas.
-
-422 Unprocessable Entity
-
-Informationen uppfyller inte valideringskraven.
+422 Unprocessable Entity: Informationen uppfyller inte valideringskraven.
 
 8. Testresultat
 
 API:et har testats manuellt med Postman. Totalt genomfördes fyra testfall.
 
-Testfall
+Genomförda testfall
 
-Beskrivning
+Testfall 1 – Giltig mätning (POST)
 
-Statuskod
+Förväntad statuskod: 201
 
-Resultat
+Faktisk statuskod: 201
 
-1
+Resultat: Godkänd
 
-Giltig mätning (POST)
+Testfall 2 – Ogiltigt mätvärde, 150 % (POST)
 
-201
+Förväntad statuskod: 422
 
-Godkänd
+Faktisk statuskod: 422
 
-2
+Resultat: Godkänd
 
-Ogiltigt mätvärde, 150 % (POST)
+Testfall 3 – Hämta senaste mätningen (GET)
 
-422
+Förväntad statuskod: 200
 
-Godkänd
+Faktisk statuskod: 200
 
-3
+Resultat: Godkänd
 
-Hämta senaste mätningen (GET)
+Testfall 4 – Hämta när ingen mätning finns (GET)
 
-200
+Förväntad statuskod: 404
 
-Godkänd
+Faktisk statuskod: 404
 
-4
-
-Hämta när ingen mätning finns (GET)
-
-404
-
-Godkänd
+Resultat: Godkänd
 
 Testgenomförande
 
@@ -208,7 +160,7 @@ POST: En giltig mätning skickades in och därefter testades ett ogiltigt mätv�
 
 GET: Den senaste sparade mätningen hämtades. Därefter startades API:et om utan att någon ny mätning skickades in för att kontrollera att 404 returnerades.
 
-Sammanfattning:
+Sammanfattning
 
 Genomförda testfall: 4
 
