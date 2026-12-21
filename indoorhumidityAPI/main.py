@@ -20,7 +20,7 @@ def get_latest_humidity():
     if measurement is None:
         raise HTTPException(
             status_code=404,
-            detail="No inside humidity mätningar inhämtade än"
+            detail="Inga inside humidity mätningar inhämtade än"
         )
 
     return measurement
