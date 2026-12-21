@@ -20,14 +20,14 @@ där ingen mätning finns sparad.
 ## 3. Syfte
 Syftet med testningen var att säkerställa att API:et
 fungerar enligt de specificerade kraven.
-Testningen skulle verifiera att giltiga
+Testningen ska verifiera att giltiga
 luftfuktighetsmätningar accepteras och kan hämtas,
 samtidigt som ogiltiga mätvärden avvisas.
 Ett ytterligare syfte var att kontrollera att API:et
 returnerar korrekta HTTP-statuskoder beroende på
 resultatet av en förfrågan.
 ## 4. Testresultat
-Totalt genomfördes fyra testfall, varav två POST-tester
+Totalt fyra testfall genomfördes, varav två POST-tester
 och två GET-tester.
 ### Sammanställning
 | Resultat | Antal |
